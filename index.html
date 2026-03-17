@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password & OTP Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #001f3f 100%);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+        }
+        h1.main-title {
+            font-size: 42px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 0;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #ffffff;
+            text-shadow: 2px 2px 10px rgba(0, 123, 255, 0.5);
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            width: 350px;
+        }
+        .container p {
+            color: #000000;
+            font-weight: 600;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+        button {
+            background-color: #007bff;
+            color: #ffffff;
+            border: none;
+            padding: 14px 20px;
+            margin: 8px 0;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+        .result-box {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #f4f6f9;
+            border: 2px dashed #000000;
+            border-radius: 8px;
+            font-size: 22px;
+            font-weight: 700;
+            color: #000000;
+            letter-spacing: 2px;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="main-title">Password & OTP Generator</h1>
+    <div class="container">
+        <p>Select an option to generate:</p>
+        <button onclick="generateOTP()">Generate 6-Digit OTP</button>
+        <button onclick="generatePassword()">Generate Strong Password</button>
+        <div class="result-box" id="displayArea">
+            Result will appear here
+        </div>
+    </div>
+    <script>
+        function generateOTP() {
+            let otp = "";
+            for (let i = 0; i < 6; i++) {
+                let randomDigit = Math.floor(Math.random() * 10); 
+                otp = otp + randomDigit;
+            }
+            document.getElementById("displayArea").innerText = otp;
+        }
+        function generatePassword() {
+            let characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()";
+            let password = "";
+            for (let i = 0; i < 10; i++) {
+                let randomIndex = Math.floor(Math.random() * characters.length);
+                let randomChar = characters.charAt(randomIndex);
+                password = password + randomChar;
+            }
+            document.getElementById("displayArea").innerText = password;
+        }
+    </script>
+</body>
+</html>
